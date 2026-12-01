@@ -85,23 +85,29 @@
         class="primary-action"
         disabled={unavailable || pending || busy}
         onclick={() => act({ kind: 'install', version: release.version })}
-        >Update</button
       >
+        Update
+      </button>
       <button
         disabled={unavailable || pending}
-        onclick={() => act({ kind: 'view_release' })}>View release</button
+        onclick={() => act({ kind: 'view_release' })}
       >
+        View release
+      </button>
       {#if view.phase === 'downloading' || view.phase === 'waiting'}
         <button
           disabled={unavailable || pending}
-          onclick={() => act({ kind: 'cancel' })}>Cancel update</button
+          onclick={() => act({ kind: 'cancel' })}
         >
+          Cancel update
+        </button>
       {:else}
         <button
           disabled={unavailable || pending || busy || view.dismissed}
           onclick={() => act({ kind: 'later', version: release.version })}
-          >Later</button
         >
+          Later
+        </button>
       {/if}
     </div>
   {/if}

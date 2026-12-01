@@ -211,7 +211,10 @@ pub fn content_id(files: &Value) -> Result<String> {
     }
     lines.sort();
     let canonical = format!("starframe-inventory-v1\n{}", lines.concat());
-    Ok(format!("sha256:{:x}", Sha256::digest(canonical.as_bytes())))
+    Ok(format!(
+        "sha256:{}",
+        crate::hex_lower(Sha256::digest(canonical.as_bytes()))
+    ))
 }
 
 fn capabilities(root: &Value) -> Result<()> {

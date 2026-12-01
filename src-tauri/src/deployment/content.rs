@@ -40,7 +40,7 @@ fn digest(input: &mut impl Read) -> Result<(u64, String)> {
         }
         sha.update(&buffer[..count]);
     }
-    Ok((size, format!("{:x}", sha.finalize())))
+    Ok((size, crate::hex_lower(sha.finalize())))
 }
 
 pub(super) fn retain_file(store: &Storage, path: &Path, expected: &str, size: u64) -> Result<()> {

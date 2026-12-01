@@ -92,7 +92,7 @@ fn verify(path: &Path, identity: &DownloadIdentity, cancel: Option<&Cancel>) -> 
         }
         digest.update(&buffer[..count]);
     }
-    if format!("{:x}", digest.finalize()) != identity.reference.sha256.as_str() {
+    if crate::hex_lower(digest.finalize()) != identity.reference.sha256.as_str() {
         return Err("Registry archive hash changed. Retry the exact download.".into());
     }
     Ok(())
@@ -1016,7 +1016,7 @@ mod tests {
             12,
         );
         let mut release = fixture["releaseEnvelope"]["signed"].clone();
-        release["release"]["artifact"]["sha256"] = format!("{:x}", Sha256::digest(archive)).into();
+        release["release"]["artifact"]["sha256"] = crate::hex_lower(Sha256::digest(archive)).into();
         release["release"]["artifact"]["bytes"] = (archive.len() as u64).into();
         let manifest = sign(release, &online, key_id, now, 12);
         let mod_id = ModId::try_from(1).unwrap();

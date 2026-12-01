@@ -121,14 +121,16 @@
     {#each pages as destination (destination.id)}
       <button
         aria-current={page === destination.id ? 'page' : undefined}
-        onclick={() => navigate(destination.id)}>{destination.label}</button
+        onclick={() => navigate(destination.id)}
       >
+        {destination.label}
+      </button>
     {/each}
   </nav>
   {#if $desktop.snapshot?.updates.release && !$desktop.snapshot.updates.dismissed}
-    <button class="update-notice" onclick={() => navigate('settings')}
-      >Update available · {$desktop.snapshot.updates.release.version}</button
-    >
+    <button class="update-notice" onclick={() => navigate('settings')}>
+      Update available · {$desktop.snapshot.updates.release.version}
+    </button>
   {/if}
 {/snippet}
 
@@ -147,8 +149,10 @@
         class="menu-button"
         bind:this={menu}
         onclick={() => drawer.showModal()}
-        aria-haspopup="dialog">Menu</button
+        aria-haspopup="dialog"
       >
+        Menu
+      </button>
       <div>
         <p class="eyebrow">Sanctuary: Shattered Sun</p>
         <h1 bind:this={heading} tabindex="-1">
@@ -193,9 +197,9 @@
           <p class="muted">Switches change the active collection.</p>
         </div>
         {#if managementError}<p class="error" role="alert">
-            {managementError}<button onclick={() => manager.dismissError()}
-              >Dismiss</button
-            >
+            {managementError}<button onclick={() => manager.dismissError()}>
+              Dismiss
+            </button>
           </p>{/if}
         <ModList
           {manager}
@@ -232,9 +236,9 @@
         aria-label="Downloads"
       >
         {#if managementError}<p class="error" role="alert">
-            {managementError}<button onclick={() => manager.dismissError()}
-              >Dismiss</button
-            >
+            {managementError}<button onclick={() => manager.dismissError()}>
+              Dismiss
+            </button>
           </p>{/if}
         <PackageDownloads
           {manager}
@@ -270,11 +274,12 @@
                       $desktop.cancelling.includes(operation.id) ||
                       $desktop.connection !== 'connected'}
                     onclick={() => desktop.cancel(operation.id)}
-                    >{operation.status === 'cancelling' ||
+                  >
+                    {operation.status === 'cancelling' ||
                     $desktop.cancelling.includes(operation.id)
                       ? 'Cancelling…'
-                      : 'Cancel'}</button
-                  >
+                      : 'Cancel'}
+                  </button>
                 {/if}
               </li>
             {/each}
@@ -331,22 +336,22 @@
             memory. This check does not download mods or change game files.
           </p>
           <div class="diagnostic-controls">
-            <label class="checkbox-label"
-              ><input
+            <label class="checkbox-label">
+              <input
                 type="checkbox"
                 bind:checked={fail}
                 disabled={active || $desktop.starting}
-              />Simulate a failure</label
-            ><button
+              />Simulate a failure
+            </label><button
               disabled={active ||
                 $desktop.starting ||
                 $desktop.connection !== 'connected'}
               onclick={() => desktop.start(fail)}
-              >{$desktop.starting
-                ? 'Starting…'
-                : 'Run responsiveness check'}</button
-            ><button onclick={() => navigate('downloads')}>View progress</button
             >
+              {$desktop.starting ? 'Starting…' : 'Run responsiveness check'}
+            </button><button onclick={() => navigate('downloads')}>
+              View progress
+            </button>
           </div>
           {#if active}<p class="muted">
               A check is running. Cancel individual workers in Downloads.
@@ -362,8 +367,9 @@
             <button
               disabled={$desktop.connection === 'preview'}
               onclick={() => desktop.reconnect()}
-              >Reconnect state subscription</button
             >
+              Reconnect state subscription
+            </button>
           </details>
         </div>
         <DiagnosticList />
@@ -373,12 +379,12 @@
             For mod problems, include the exact release from Package details.
             Remove personal paths and private logs before posting.
           </p>
-          <button onclick={() => desktop.open('report')}
-            >Report a mod problem</button
-          >
-          <button onclick={() => desktop.open('security')}
-            >Report a security concern privately</button
-          >
+          <button onclick={() => desktop.open('report')}>
+            Report a mod problem
+          </button>
+          <button onclick={() => desktop.open('security')}>
+            Report a security concern privately
+          </button>
           <details>
             <summary>Collection order and current limits</summary>
             <p>
@@ -441,9 +447,9 @@
               separate from Starframe’s AGPL code license.
             </p>
           </details>
-          <button onclick={() => desktop.open('repository')}
-            >Open Starframe on GitHub</button
-          >
+          <button onclick={() => desktop.open('repository')}>
+            Open Starframe on GitHub
+          </button>
         </div>
       </section>
     </main>

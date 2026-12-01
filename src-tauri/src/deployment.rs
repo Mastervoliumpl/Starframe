@@ -43,7 +43,7 @@ struct Journal {
 }
 
 fn hash(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    crate::hex_lower(Sha256::digest(bytes))
 }
 fn valid_hash(value: &str) -> bool {
     value.len() == 64

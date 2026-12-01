@@ -44,11 +44,13 @@
     <div class="diagnostic-controls">
       <button
         disabled={$auth.busy || unavailable}
-        onclick={() => auth.inspect()}>Check session</button
+        onclick={() => auth.inspect()}
       >
-      <button disabled={$auth.busy} onclick={signOut}
-        >{$auth.busy ? 'Signing out…' : 'Sign out'}</button
-      >
+        Check session
+      </button>
+      <button disabled={$auth.busy} onclick={signOut}>
+        {$auth.busy ? 'Signing out…' : 'Sign out'}
+      </button>
     </div>
   {:else if $auth.status === 'waiting' && $auth.challenge}
     <p>Confirm this code in the browser opened by Starframe:</p>
@@ -67,8 +69,9 @@
       bind:this={signInButton}
       disabled={unavailable || $auth.busy}
       onclick={begin}
-      >{$auth.busy ? 'Opening browser…' : 'Sign in with Steam'}</button
     >
+      {$auth.busy ? 'Opening browser…' : 'Sign in with Steam'}
+    </button>
   {/if}
   {#if unavailable}
     <p>

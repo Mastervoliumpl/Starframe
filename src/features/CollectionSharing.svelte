@@ -119,11 +119,9 @@
     />
   {/if}
   {#if !reply || mode === 'export'}
-    <label for="collection-json"
-      >{mode === 'export'
-        ? 'Collection JSON'
-        : 'Or paste collection JSON'}</label
-    >
+    <label for="collection-json">
+      {mode === 'export' ? 'Collection JSON' : 'Or paste collection JSON'}
+    </label>
     <textarea
       bind:this={input}
       id="collection-json"
@@ -142,11 +140,11 @@
     <ol class="import-review">
       {#each reply.entries as entry (key(entry.reference))}
         <li>
-          <strong
-            >{$manager.data?.library.find(
+          <strong>
+            {$manager.data?.library.find(
               (installed) => key(installed.reference) === key(entry.reference),
-            )?.name ?? referenceLabel(entry.reference)}</strong
-          >
+            )?.name ?? referenceLabel(entry.reference)}
+          </strong>
           <p class="muted">
             {referenceLabel(entry.reference)} · {referenceRelease(
               entry.reference,
@@ -167,26 +165,34 @@
   <div class="dialog-actions">
     <button onclick={() => dialog.close()}>Close</button>
     {#if mode === 'export'}
-      <button class="primary-action" disabled={busy || !text} onclick={download}
-        >Save collection file</button
+      <button
+        class="primary-action"
+        disabled={busy || !text}
+        onclick={download}
       >
+        Save collection file
+      </button>
     {:else if reply}
       <button
         disabled={busy}
         onclick={() => {
           reply = null;
           manager.dismissError();
-        }}>Edit JSON</button
+        }}
       >
-      <button class="primary-action" disabled={busy} onclick={accept}
-        >{busy ? 'Importing…' : 'Accept import'}</button
-      >
+        Edit JSON
+      </button>
+      <button class="primary-action" disabled={busy} onclick={accept}>
+        {busy ? 'Importing…' : 'Accept import'}
+      </button>
     {:else}
       <button
         class="primary-action"
         disabled={busy || !text.trim()}
-        onclick={review}>{busy ? 'Reading…' : 'Review import'}</button
+        onclick={review}
       >
+        {busy ? 'Reading…' : 'Review import'}
+      </button>
     {/if}
   </div>
 </dialog>

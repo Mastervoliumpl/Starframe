@@ -49,13 +49,16 @@
   <div class="game-actions">
     <button
       disabled={unavailable || operationPending}
-      onclick={() => onaction({ kind: 'discover' })}>Find in Steam</button
+      onclick={() => onaction({ kind: 'discover' })}
     >
+      Find in Steam
+    </button>
     <button
       disabled={unavailable || operationPending}
       onclick={() => onaction({ kind: 'choose_folder' })}
-      >Choose game folder</button
     >
+      Choose game folder
+    </button>
   </div>
   <p role="status">
     {game?.busy
@@ -100,8 +103,10 @@
             onclick={() => {
               selectedFromResult = item.path;
               onaction({ kind: 'select', id: item.id });
-            }}>Use installation</button
+            }}
           >
+            Use installation
+          </button>
         </li>
       {/each}
     </ul>
@@ -122,9 +127,9 @@
     </ul>
   {/if}
   <div class="game-actions">
-    <button disabled={!canWrite} onclick={() => onaction({ kind: 'setup' })}
-      >Repair or reinstall runtime</button
-    >
+    <button disabled={!canWrite} onclick={() => onaction({ kind: 'setup' })}>
+      Repair or reinstall runtime
+    </button>
   </div>
   <p class="muted">
     Close the game before repair. Repair restores missing runtime files and

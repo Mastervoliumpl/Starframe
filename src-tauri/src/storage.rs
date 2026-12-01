@@ -230,7 +230,7 @@ impl Storage {
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         for (hash, bytes) in blobs {
-            if bytes.len() > 8_388_608 || format!("{:x}", Sha256::digest(bytes)) != *hash {
+            if bytes.len() > 8_388_608 || crate::hex_lower(Sha256::digest(bytes)) != *hash {
                 return Err(Error::Invalid("Invalid deployment backup.".into()));
             }
             tx.execute(
@@ -260,7 +260,7 @@ impl Storage {
             [hash],
             |row| row.get(0),
         )?;
-        if bytes.len() > 8_388_608 || format!("{:x}", Sha256::digest(&bytes)) != hash {
+        if bytes.len() > 8_388_608 || crate::hex_lower(Sha256::digest(&bytes)) != hash {
             return Err(Error::Invalid(
                 "Deployment backup failed its hash check. Retain the database and recovery files."
                     .into(),
@@ -592,7 +592,11 @@ impl Storage {
     pub fn backup(&self) -> Result<PathBuf> {
         let folder = self.root.join("backups").join(Uuid::new_v4().to_string());
         fs::create_dir_all(&folder)?;
-        self.conn.backup("main", folder.join("state.db"), None)?;
+        self.conn.backup(
+            "main",
+            folder.join("state.db"),
+            None::<fn(rusqlite::backup::Progress)>,
+        )?;
         let copy = Connection::open(folder.join("state.db"))?;
         if integer(&copy, "PRAGMA user_version")? == SCHEMA {
             validation::validate_records(&copy).map_err(|e| Error::Invalid(e.to_string()))?;

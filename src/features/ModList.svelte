@@ -144,8 +144,8 @@
       oninput={() => (offset = 0)}
     />
     <div class="bulk-actions">
-      <label class="checkbox-label"
-        ><input
+      <label class="checkbox-label">
+        <input
           type="checkbox"
           aria-label="Select visible mods"
           checked={visible.length > 0 &&
@@ -155,8 +155,8 @@
               ? [...new Set([...selected, ...visible.map((r) => r.id)])]
               : selected.filter((id) => !visible.some((r) => r.id === id));
           }}
-        />{chosen.length} selected</label
-      >
+        />{chosen.length} selected
+      </label>
       <button
         disabled={busy || !chosen.length || selectedBlocked}
         aria-describedby={selectedBlocked
@@ -166,19 +166,25 @@
           manager.membership(
             chosen.flatMap((r) => (r.installed ? [r.installed] : [])),
             true,
-          )}>Enable selected</button
+          )}
       >
+        Enable selected
+      </button>
       <button
         disabled={busy || !chosen.length}
         onclick={() =>
           manager.membership(
             chosen.flatMap((r) => (r.installed ? [r.installed] : [])),
             false,
-          )}>Remove from collection</button
+          )}
       >
-      {#if chosen.length}<button onclick={() => (selected = [])}
-          >Clear selection</button
-        >{:else}<span class="muted">Select rows to use bulk actions.</span>{/if}
+        Remove from collection
+      </button>
+      {#if chosen.length}<button onclick={() => (selected = [])}>
+          Clear selection
+        </button>{:else}<span class="muted">
+          Select rows to use bulk actions.
+        </span>{/if}
     </div>
     {#if selectedBlocked}<p class="error" id="mods-selected-security">
         Some selected mods have retained registry security blocks. Review their
@@ -214,9 +220,9 @@
               onchange={(e) => select(row.id, e.currentTarget.checked)}
             />
             <div class="mod-summary">
-              <button class="mod-name" onclick={(e) => show(row, e)}
-                >{row.name}</button
-              >
+              <button class="mod-name" onclick={(e) => show(row, e)}>
+                {row.name}
+              </button>
               <p>
                 {row.author} · {row.version} · {row.installed?.reference
                   .kind === 'local'
@@ -254,8 +260,8 @@
                 </p>{/if}
             </div>
             <div class="mod-actions">
-              <label class="enable-control"
-                ><input
+              <label class="enable-control">
+                <input
                   type="checkbox"
                   role="switch"
                   aria-label={`Enable ${row.name} ${row.version}`}
@@ -270,14 +276,15 @@
                     if (row.installed)
                       void manager.membership([row.installed], next);
                   }}
-                /><span>Enabled</span></label
-              >
+                /><span>Enabled</span>
+              </label>
               <button
                 disabled={busy}
                 onclick={() => confirm(row)}
                 aria-label={`Uninstall ${row.name} ${row.version}`}
-                >Uninstall</button
               >
+                Uninstall
+              </button>
             </div>
           </li>
         {/each}
@@ -286,15 +293,18 @@
           <button
             disabled={offset === 0}
             onclick={() => (offset = Math.max(0, offset - 100))}
-            >Previous</button
-          ><span
-            >Page {Math.floor(offset / 100) + 1} of {Math.ceil(
-              filtered.length / 100,
-            )}</span
-          ><button
-            disabled={offset + 100 >= filtered.length}
-            onclick={() => (offset += 100)}>Next</button
           >
+            Previous
+          </button><span>
+            Page {Math.floor(offset / 100) + 1} of {Math.ceil(
+              filtered.length / 100,
+            )}
+          </span><button
+            disabled={offset + 100 >= filtered.length}
+            onclick={() => (offset += 100)}
+          >
+            Next
+          </button>
         </div>{/if}
     {/if}
   </div>
@@ -323,14 +333,18 @@
                   copyStatus =
                     'Could not copy. Select and copy the path above.';
                 }
-              }}>Copy source path</button
+              }}
             >
+              Copy source path
+            </button>
             <button
               onclick={() =>
                 onsource(
                   `local:${local.reference.modId}:${local.reference.hash}`,
-                )}>Open source folder</button
+                )}
             >
+              Open source folder
+            </button>
           </div>
           {#if copyStatus}<p role="status">{copyStatus}</p>{/if}
         {/if}
@@ -361,8 +375,10 @@
             const reference = opened.installed.reference;
             if (reference.kind === 'registry')
               onsource(`registry:${reference.reference.modId}`);
-          }}>View author/source</button
+          }}
         >
+          View author/source
+        </button>
         <h3>Compatibility</h3>
         <p>
           {compatibility(
@@ -426,7 +442,9 @@
   <div class="dialog-actions">
     <button onclick={() => confirmation.close()}>Cancel</button><button
       disabled={busy}
-      onclick={uninstall}>Confirm uninstall</button
+      onclick={uninstall}
     >
+      Confirm uninstall
+    </button>
   </div>
 </dialog>

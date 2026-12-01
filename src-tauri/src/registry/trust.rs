@@ -571,7 +571,7 @@ pub fn verify_keys(
     if signature.algorithm != "ed25519" {
         return Err("Invalid signature algorithm");
     }
-    let root_id = format!("{:x}", Sha256::digest(root_public_key));
+    let root_id = crate::hex_lower(Sha256::digest(root_public_key));
     if signature.key_id != root_id {
         return Err("Untrusted root signature");
     }
@@ -584,7 +584,7 @@ pub fn verify_keys(
     for key in keyset.keys {
         let decoded = decode64(&key.public_key, 32)?;
         let public_key: [u8; 32] = decoded.try_into().map_err(|_| "Invalid signing key")?;
-        let actual_id = format!("{:x}", Sha256::digest(public_key));
+        let actual_id = crate::hex_lower(Sha256::digest(public_key));
         if key.key_id != actual_id || !ids.insert(key.key_id.clone()) {
             return Err("Invalid or duplicate signing key ID");
         }
@@ -819,12 +819,12 @@ mod tests {
         let signed = serde_json::json!({
             "type":"starframe-registry-keys","schemaVersion":1,"revision":1,
             "issuedAt":issued,"expiresAt":expires,
-            "keys":[{"keyId":format!("{:x}", Sha256::digest(online.public_key().as_ref())),
+            "keys":[{"keyId":crate::hex_lower(Sha256::digest(online.public_key().as_ref())),
                 "publicKey":STANDARD.encode(online.public_key().as_ref())}]
         });
         let message = canonical_text(&signed).unwrap();
         let envelope = serde_json::json!({"signed":signed,"signatures":[{
-            "keyId":format!("{:x}", Sha256::digest(root.public_key().as_ref())),
+            "keyId":crate::hex_lower(Sha256::digest(root.public_key().as_ref())),
             "algorithm":"ed25519","signature":STANDARD.encode(root.sign(message.as_bytes()).as_ref())
         }]});
         let bytes = serde_json::to_vec(&envelope).unwrap();
@@ -944,7 +944,7 @@ mod tests {
                 .iter()
                 .map(|signer| {
                     serde_json::json!({
-                        "keyId":format!("{:x}", Sha256::digest(signer.public_key().as_ref())),
+                        "keyId":crate::hex_lower(Sha256::digest(signer.public_key().as_ref())),
                         "publicKey":STANDARD.encode(signer.public_key().as_ref())
                     })
                 })
@@ -956,7 +956,7 @@ mod tests {
             });
             let signature = root.sign(canonical_text(&payload).unwrap().as_bytes());
             serde_json::to_vec(&serde_json::json!({"signed":payload,"signatures":[{
-                "keyId":format!("{:x}", Sha256::digest(root.public_key().as_ref())),
+                "keyId":crate::hex_lower(Sha256::digest(root.public_key().as_ref())),
                 "algorithm":"ed25519","signature":STANDARD.encode(signature.as_ref())
             }]}))
             .unwrap()
@@ -971,7 +971,7 @@ mod tests {
         });
         let signature = old.sign(canonical_text(&payload).unwrap().as_bytes());
         let signed = serde_json::to_vec(&serde_json::json!({"signed":payload,"signatures":[{
-            "keyId":format!("{:x}", Sha256::digest(old.public_key().as_ref())),
+            "keyId":crate::hex_lower(Sha256::digest(old.public_key().as_ref())),
             "algorithm":"ed25519","signature":STANDARD.encode(signature.as_ref())
         }]}))
         .unwrap();

@@ -163,17 +163,17 @@
           registry.query({ query: search });
         }}
       >
-        <label class="search"
-          >Search mods<input
+        <label class="search">
+          Search mods<input
             type="search"
             bind:value={search}
             maxlength="200"
             placeholder="Name, description or author"
-          /></label
-        >
+          />
+        </label>
         <button type="submit">Search</button>
-        <label
-          >Sort<select
+        <label>
+          Sort<select
             value={$registry.query.sort}
             onchange={(event) =>
               registry.query({
@@ -181,14 +181,18 @@
               })}
           >
             <option value="updated">Recently updated</option><option
-              value="published">Recently published</option
-            ><option value="downloads">Most downloaded</option><option
-              value="name">Name</option
+              value="published"
             >
-          </select></label
-        >
-        <label
-          >Period<select
+              Recently published
+            </option><option value="downloads">Most downloaded</option><option
+              value="name"
+            >
+              Name
+            </option>
+          </select>
+        </label>
+        <label>
+          Period<select
             value={$registry.query.period}
             onchange={(event) =>
               registry.query({
@@ -196,68 +200,76 @@
                   .value as typeof $registry.query.period,
               })}
           >
-            <option value="all">All time</option><option value="24h"
-              >24 hours</option
-            ><option value="7d">7 days</option><option value="1m"
-              >1 month</option
-            ><option value="3m">3 months</option><option value="6m"
-              >6 months</option
-            ><option value="1y">1 year</option>
-          </select></label
-        >
-        <label
-          >Layout<select
+            <option value="all">All time</option><option value="24h">
+              24 hours
+            </option><option value="7d">7 days</option><option value="1m">
+              1 month
+            </option><option value="3m">3 months</option><option value="6m">
+              6 months
+            </option><option value="1y">1 year</option>
+          </select>
+        </label>
+        <label>
+          Layout<select
             value={$registry.layout}
             onchange={(event) =>
               registry.layout(
                 event.currentTarget.value as typeof $registry.layout,
               )}
-            ><option value="rows">Rows</option><option value="cards"
-              >Cards</option
-            ><option value="tiles">Tiles</option></select
-          ></label
-        >
+          >
+            <option value="rows">Rows</option><option value="cards">
+              Cards
+            </option><option value="tiles">Tiles</option>
+          </select>
+        </label>
         <button
           type="button"
           aria-expanded={filters}
           aria-controls="mod-filters"
           onclick={() => (filters = !filters)}
-          >Filters{filterCount ? ` (${filterCount})` : ''}</button
         >
+          Filters{filterCount ? ` (${filterCount})` : ''}
+        </button>
         <button
           type="button"
           disabled={$registry.loading}
-          onclick={() => registry.browse(true)}>Refresh mods</button
+          onclick={() => registry.browse(true)}
         >
+          Refresh mods
+        </button>
       </form>
       <div id="mod-filters" hidden={!filters} class="filter-panel">
         <div class="filter-selects">
-          <label
-            >Maintenance<select
+          <label>
+            Maintenance<select
               value={$registry.query.maintenance}
               onchange={(event) =>
                 registry.query({
                   maintenance: event.currentTarget
                     .value as typeof $registry.query.maintenance,
                 })}
-              ><option value="all">All</option><option value="maintained"
-                >Maintained</option
-              ><option value="unmaintained">Unmaintained</option></select
-            ></label
-          >
-          <label
-            >Mod type<select
+            >
+              <option value="all">All</option><option value="maintained">
+                Maintained
+              </option><option value="unmaintained">Unmaintained</option>
+            </select>
+          </label>
+          <label>
+            Mod type<select
               value={$registry.query.modType}
               onchange={(event) =>
                 registry.query({
                   modType: event.currentTarget
                     .value as typeof $registry.query.modType,
                 })}
-              ><option value="all">All</option><option value="code">Code</option
-              ><option value="map">Map</option><option value="ai">AI</option
-              ><option value="unclassified">Unclassified</option></select
-            ></label
-          >
+            >
+              <option value="all">All</option><option value="code">
+                Code
+              </option><option value="map">Map</option><option value="ai">
+                AI
+              </option><option value="unclassified">Unclassified</option>
+            </select>
+          </label>
           <button
             onclick={() =>
               registry.query({
@@ -266,8 +278,10 @@
                 gameBuilds: [],
                 maintenance: 'all',
                 modType: 'all',
-              })}>Reset filters</button
+              })}
           >
+            Reset filters
+          </button>
         </div>
         {#each groups as group (group)}
           <fieldset>
@@ -283,8 +297,9 @@
                   class:chosen={state !== 'Any'}
                   aria-label={`${tag.label}: ${state}. Click to ${state === 'Any' ? 'include' : state === 'Include' ? 'exclude' : 'clear'}.`}
                   onclick={() => cycleTag(tag.id)}
-                  >{tag.label}{state !== 'Any' ? ` · ${state}` : ''}</button
                 >
+                  {tag.label}{state !== 'Any' ? ` · ${state}` : ''}
+                </button>
               {/each}
             </div>
           </fieldset>
@@ -298,12 +313,13 @@
             <div class="tag-buttons">
               {#each $registry.options.gameBuilds as build (build)}<label
                   class="build-check"
-                  ><input
+                >
+                  <input
                     type="checkbox"
                     checked={$registry.query.gameBuilds.includes(build)}
                     onchange={() => toggleBuild(build)}
-                  />{build}</label
-                >{/each}
+                  />{build}
+                </label>{/each}
             </div>
           </fieldset>{/if}
       </div>
@@ -348,15 +364,17 @@
                   />{:else}<span
                     class="mod-icon icon-placeholder"
                     aria-hidden="true"
-                    >{(mod.modType ?? 'Mod').toUpperCase()}</span
-                  >{/if}
-                <span class="mod-copy"
-                  ><strong>{mod.name}</strong><span
-                    >{mod.owner?.displayName ?? 'Author unavailable'} · {mod.modType ??
-                      'Unclassified'}</span
-                  ><span class="summary">{mod.summary}</span><span
+                  >
+                    {(mod.modType ?? 'Mod').toUpperCase()}
+                  </span>{/if}
+                <span class="mod-copy">
+                  <strong>{mod.name}</strong><span>
+                    {mod.owner?.displayName ?? 'Author unavailable'} · {mod.modType ??
+                      'Unclassified'}
+                  </span><span class="summary">{mod.summary}</span><span
                     class="mod-meta"
-                    >{mod.downloads.toLocaleString()} downloads · {mod.likes.toLocaleString()}
+                  >
+                    {mod.downloads.toLocaleString()} downloads · {mod.likes.toLocaleString()}
                     likes{mod.archiveBytes !== null
                       ? ` · ${bytes(mod.archiveBytes)}`
                       : ''}{!mod.maintained
@@ -364,9 +382,9 @@
                       : ''}{mod.latestAvailability &&
                     mod.latestAvailability !== 'available'
                       ? ` · ${mod.latestAvailability}`
-                      : ''}</span
-                  ></span
-                >
+                      : ''}
+                  </span>
+                </span>
               </button>
             </li>
           {/each}
@@ -383,14 +401,16 @@
               registry.query(
                 { page: $registry.results!.pagination.page - 1 },
                 true,
-              )}>Previous page</button
+              )}
           >
-          <span
-            >Page {$registry.results.pagination.page} of {Math.max(
+            Previous page
+          </button>
+          <span>
+            Page {$registry.results.pagination.page} of {Math.max(
               1,
               $registry.results.pagination.totalPages,
-            )}</span
-          >
+            )}
+          </span>
           <button
             disabled={$registry.loading ||
               $registry.results.pagination.page >=
@@ -399,18 +419,23 @@
               registry.query(
                 { page: $registry.results!.pagination.page + 1 },
                 true,
-              )}>Next page</button
+              )}
           >
-          <label
-            >Per page<select
+            Next page
+          </button>
+          <label>
+            Per page<select
               value={$registry.query.pageSize}
               onchange={(event) =>
                 registry.query({ pageSize: Number(event.currentTarget.value) })}
-              >{#each sizes[$registry.layout] as size (size)}<option
-                  value={size}>{size}</option
-                >{/each}</select
-            ></label
-          >
+            >
+              {#each sizes[$registry.layout] as size (size)}<option
+                  value={size}
+                >
+                  {size}
+                </option>{/each}
+            </select>
+          </label>
         </div>
       {/if}
       <p class="provenance muted">
@@ -440,8 +465,10 @@
                 $registry.selected!,
                 $registry.history?.pagination.page ?? 1,
                 $registry.constraint,
-              )}>Retry details</button
-          >{/if}
+              )}
+          >
+            Retry details
+          </button>{/if}
         {#if listing}
           <p>
             {listing.listing.owner?.displayName ?? 'Author unavailable'} · {listing
@@ -452,16 +479,18 @@
                 · <button
                   class="text-action"
                   onclick={() => open(listing.listing.replacementModId!)}
-                  >View replacement mod</button
-                >{/if}
+                >
+                  View replacement mod
+                </button>{/if}
             </p>{/if}
           <p class="description">{listing.description}</p>
           {#if listing.sourceRepository}<p>
               <button
                 class="text-action"
                 onclick={() => onsource(listing.listing.modId)}
-                >Author’s source repository</button
               >
+                Author’s source repository
+              </button>
             </p>{/if}
           {#if listing.media.screenshotIds.length}<div
               class="screenshots"
@@ -472,13 +501,14 @@
                   aria-haspopup="dialog"
                   aria-label={`Preview screenshot ${index + 1}`}
                   onclick={(event) => image(id, event)}
-                  >{#if failedImages.includes(id)}Screenshot unavailable{:else}<img
+                >
+                  {#if failedImages.includes(id)}Screenshot unavailable{:else}<img
                       src={mediaUrl(id, 'thumbnail')}
                       alt={`Screenshot ${index + 1}`}
                       loading="lazy"
                       onerror={() => imageFailed(id)}
-                    />{/if}</button
-                >{/each}
+                    />{/if}
+                </button>{/each}
             </div>{/if}
         {/if}
         {#if $registry.constraint}
@@ -498,9 +528,9 @@
               Suggested: newest matching available release on this history page.
               Installation and collection selection require your choice.
             </p>{/if}
-          <button onclick={() => registry.detail($registry.selected!)}
-            >Show all releases</button
-          >
+          <button onclick={() => registry.detail($registry.selected!)}>
+            Show all releases
+          </button>
         {/if}
         {#if release}
           <h3>Release {release.versionLabel}</h3>
@@ -544,12 +574,13 @@
               release.security.status === 'blocked' ||
               !release.metadata.installation}
             onclick={() => install(release)}
-            >{installed
+          >
+            {installed
               ? 'Installed'
               : pending
                 ? 'Preparing install…'
-                : 'Install this release'}</button
-          >
+                : 'Install this release'}
+          </button>
           {#if !release.metadata.installation}<p>
               Installation information is unavailable for this release.
             </p>{/if}
@@ -567,13 +598,13 @@
           </p>
           {#if release.metadata.dependencies.length}<h3>Dependencies</h3>
             <ul class="dependencies">
-              {#each release.metadata.dependencies as dependency (dependency.modId)}<li
-                >
+              {#each release.metadata.dependencies as dependency (dependency.modId)}<li>
                   <button
                     onclick={() =>
                       open(dependency.modId, undefined, dependency)}
-                    >Find releases for dependency {dependency.modId}</button
                   >
+                    Find releases for dependency {dependency.modId}
+                  </button>
                   <p>
                     {dependency.kind === 'exact'
                       ? `Exact release ${dependency.releaseId}`
@@ -605,13 +636,15 @@
                     aria-pressed={release?.releaseId === item.releaseId}
                     disabled={$registry.detailLoading}
                     onclick={() => registry.release(item.releaseId)}
-                    >{item.versionLabel}</button
-                  ><span
-                    >{item.availability} · {new Date(
+                  >
+                    {item.versionLabel}
+                  </button><span>
+                    {item.availability} · {new Date(
                       item.publishedAt,
-                    ).toLocaleDateString()}</span
-                  >{:else}<span>Unavailable release · {item.availability}</span
-                  >{/if}
+                    ).toLocaleDateString()}
+                  </span>{:else}<span>
+                    Unavailable release · {item.availability}
+                  </span>{/if}
               </li>{/each}
           </ul>
           <div class="paging">
@@ -623,13 +656,15 @@
                   $registry.selected!,
                   $registry.history!.pagination.page - 1,
                   $registry.constraint,
-                )}>Previous releases</button
-            ><span
-              >Page {$registry.history.pagination.page} of {Math.max(
+                )}
+            >
+              Previous releases
+            </button><span>
+              Page {$registry.history.pagination.page} of {Math.max(
                 1,
                 $registry.history.pagination.totalPages,
-              )}</span
-            ><button
+              )}
+            </span><button
               disabled={$registry.detailLoading ||
                 $registry.history.pagination.page >=
                   $registry.history.pagination.totalPages}
@@ -638,8 +673,10 @@
                   $registry.selected!,
                   $registry.history!.pagination.page + 1,
                   $registry.constraint,
-                )}>Next releases</button
+                )}
             >
+              Next releases
+            </button>
           </div>
         {/if}
       </section>
