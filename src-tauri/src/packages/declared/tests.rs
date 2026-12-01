@@ -53,7 +53,7 @@ fn manifest(bytes: &[u8], plan: Option<Value>) -> VerifiedRelease {
     .unwrap();
     let mut envelope = fixture["releaseEnvelope"].clone();
     envelope["signed"]["release"]["artifact"]["sha256"] =
-        format!("{:x}", Sha256::digest(bytes)).into();
+        crate::hex_lower(Sha256::digest(bytes)).into();
     envelope["signed"]["release"]["artifact"]["bytes"] = (bytes.len() as u64).into();
     if let Some(plan) = plan {
         envelope["signed"]["schemaVersion"] = 2.into();
@@ -107,7 +107,7 @@ fn cached(root: &Path, bytes: &[u8]) -> PathBuf {
     fs::create_dir_all(root.join("registry-archives")).unwrap();
     let path = root
         .join("registry-archives")
-        .join(format!("{:x}.zip", Sha256::digest(bytes)));
+        .join(format!("{}.zip", crate::hex_lower(Sha256::digest(bytes))));
     fs::write(&path, bytes).unwrap();
     path
 }

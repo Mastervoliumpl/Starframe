@@ -74,9 +74,9 @@
   Conventional BepInEx plugins are unsupported.
 </p>
 {#if $manager.error}<p class="error" role="alert">
-    {$manager.error}<button onclick={() => manager.dismissError()}
-      >Dismiss</button
-    >
+    {$manager.error}<button onclick={() => manager.dismissError()}>
+      Dismiss
+    </button>
   </p>{/if}
 {#if $manager.data?.orderError}<p class="error" role="alert">
     {$manager.data.orderError}
@@ -151,8 +151,10 @@
                       : index + (event.key === 'ArrowUp' ? -1 : 1);
                 void move(runtimeId(entry), target);
               }
-            }}><span aria-hidden="true">⠿</span></button
+            }}
           >
+            <span aria-hidden="true">⠿</span>
+          </button>
           <div class="order-description">
             <strong>{label(runtimeId(entry))}</strong>
             <p class="muted">
@@ -160,8 +162,7 @@
                 (e) => runtimeId(e) === runtimeId(entry),
               ) ?? index) + 1}
             </p>
-            {#each order?.adjustments.filter((note) => runtimeId(note.before) === runtimeId(entry) || runtimeId(note.after) === runtimeId(entry)) ?? [] as note (note.message)}<p
-              >
+            {#each order?.adjustments.filter((note) => runtimeId(note.before) === runtimeId(entry) || runtimeId(note.after) === runtimeId(entry)) ?? [] as note (note.message)}<p>
                 {note.message}
               </p>{/each}
           </div>

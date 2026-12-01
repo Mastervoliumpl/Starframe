@@ -117,7 +117,7 @@ fn probe(kind: &str, bytes: &[u8]) -> bool {
                     assert!(path.starts_with(content.canonicalize().unwrap()));
                     let actual = fs::read(path).unwrap();
                     assert_eq!(actual.len() as u64, file.size_bytes);
-                    assert_eq!(format!("{:x}", Sha256::digest(actual)), file.sha256);
+                    assert_eq!(crate::hex_lower(Sha256::digest(actual)), file.sha256);
                 }
             }
             outcome.is_ok()

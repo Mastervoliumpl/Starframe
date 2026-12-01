@@ -181,7 +181,10 @@ pub(super) fn extract_checked(
         let file = archive
             .by_index(index)
             .map_err(|e| format!("Cannot read ZIP entry: {e}"))?;
-        let name = file.name().strip_suffix('/').unwrap_or(file.name());
+        let raw_name = file
+            .name()
+            .map_err(|e| format!("Invalid ZIP entry name: {e}"))?;
+        let name = raw_name.strip_suffix('/').unwrap_or(&raw_name);
         let normalized = crate::runtime_contract::relative_path(name)?;
         let is_directory = file.is_dir();
         if file.encrypted()
@@ -241,7 +244,10 @@ pub(super) fn extract_checked(
     for index in 0..archive.len() {
         cancel.check()?;
         let mut entry = archive.by_index(index).map_err(|e| e.to_string())?;
-        let name = entry.name().to_owned();
+        let name = entry
+            .name()
+            .map_err(|e| format!("Invalid ZIP entry name: {e}"))?
+            .into_owned();
         if entry.is_dir() {
             directory.directory(name.trim_end_matches('/'))?;
             continue;
@@ -281,7 +287,7 @@ pub(super) fn extract_checked(
         output.sync_all().map_err(|e| e.to_string())?;
         files.push(PreparedFile {
             path: name,
-            sha256: format!("{:x}", hash.finalize()),
+            sha256: crate::hex_lower(hash.finalize()),
             size_bytes: size,
         });
     }
@@ -309,7 +315,7 @@ pub(super) fn digest(input: &mut File, limit: u64, cancel: &Cancel) -> Result<(u
         }
         hash.update(&buffer[..count]);
     }
-    Ok((size, format!("{:x}", hash.finalize())))
+    Ok((size, crate::hex_lower(hash.finalize())))
 }
 
 // Bound central-directory allocation before the ZIP library parses it. ZIP64 and

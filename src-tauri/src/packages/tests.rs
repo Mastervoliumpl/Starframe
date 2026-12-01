@@ -19,7 +19,7 @@ fn zip(files: &[(&str, &[u8])]) -> Vec<u8> {
 }
 fn artifact(bytes: &[u8]) -> Archive {
     Archive {
-        sha256: format!("{:x}", Sha256::digest(bytes)),
+        sha256: crate::hex_lower(Sha256::digest(bytes)),
         size_bytes: bytes.len() as u64,
         layout: Layout::StarframeManagedZip {
             root: "package".into(),
@@ -176,7 +176,7 @@ fn managed_zip_is_verified_without_loading_dlls_or_running_scripts() {
             .find(|f| f.path == "package/Core.dll")
             .unwrap()
             .sha256,
-        format!("{:x}", Sha256::digest(b"inert DLL fixture"))
+        crate::hex_lower(Sha256::digest(b"inert DLL fixture"))
     );
     assert!(
         extract_fixture(&zip(&[("other.dll", b"wrong layout")]))

@@ -229,7 +229,7 @@ pub(super) fn prepare_source(
         let mut hash = Sha256::new();
         hash.update(b"starframe-local-v1\0");
         hash.update(serde_json::to_vec(&(&manifest, &sorted)).map_err(|e| e.to_string())?);
-        let hash = format!("{:x}", hash.finalize());
+        let hash = crate::hex_lower(hash.finalize());
         let prepared = Prepared {
             hash: hash.clone(),
             files: sorted,
@@ -294,7 +294,7 @@ pub(super) fn prepare_source(
                 hash.update(&buffer[..count]);
                 progress.fetch_add(count as u64, Ordering::Relaxed);
             }
-            if size != file.size_bytes || format!("{:x}", hash.finalize()) != file.sha256 {
+            if size != file.size_bytes || crate::hex_lower(hash.finalize()) != file.sha256 {
                 return Err(
                     "The local build changed during import. Finish the build and retry.".into(),
                 );

@@ -30,8 +30,10 @@
     manager.dismissError();
     accepted = false;
     dialog.showModal();
-  }}>Import local mod</button
+  }}
 >
+  Import local mod
+</button>
 {#if accepted}<p role="status">
     Import started. Downloads shows progress and the result. Completed imports
     appear in My mods.
@@ -57,13 +59,17 @@
       <button
         type="button"
         disabled={busy || unavailable}
-        onclick={() => choose(false)}>Choose DLL</button
+        onclick={() => choose(false)}
       >
+        Choose DLL
+      </button>
       <button
         type="button"
         disabled={busy || unavailable}
-        onclick={() => choose(true)}>Choose folder</button
+        onclick={() => choose(true)}
       >
+        Choose folder
+      </button>
     </div>
     <label class="field-label" for="local-source-path">Source path</label>
     <input
@@ -90,8 +96,10 @@
       <button
         class="primary-action"
         type="submit"
-        disabled={busy || unavailable || !path.trim()}>Import copy</button
+        disabled={busy || unavailable || !path.trim()}
       >
+        Import copy
+      </button>
     </div>
   </form>
 </dialog>

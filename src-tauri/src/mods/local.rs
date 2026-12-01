@@ -91,8 +91,10 @@ fn requested_entries(
         };
         let requires: Vec<_> = release.requires.iter().map(|r| r.mod_id.clone()).collect();
         let root = format!(
-            "mods/{:x}",
-            Sha256::digest(format!("{}\0{}", reference.mod_id, reference.hash).as_bytes())
+            "mods/{}",
+            crate::hex_lower(Sha256::digest(
+                format!("{}\0{}", reference.mod_id, reference.hash).as_bytes(),
+            ))
         );
         let files = json!(
             prepared

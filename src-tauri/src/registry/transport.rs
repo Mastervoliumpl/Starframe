@@ -562,7 +562,7 @@ impl Client {
                 }
                 digest.update(&buffer[..count]);
             }
-            if format!("{:x}", digest.finalize()) != grant.reference.sha256.as_str() {
+            if crate::hex_lower(digest.finalize()) != grant.reference.sha256.as_str() {
                 return Err(Error::Integrity);
             }
             file.sync_all().await.map_err(|_| Error::Integrity)?;
@@ -1080,7 +1080,7 @@ mod tests {
     #[tokio::test]
     async fn content_stream_restarts_resumes_and_rejects_changed_bytes() {
         let archive = "PK\u{0003}\u{0004}fixture archive bytes";
-        let hash = format!("{:x}", Sha256::digest(archive.as_bytes()));
+        let hash = crate::hex_lower(Sha256::digest(archive.as_bytes()));
         let download_id = uuid::Uuid::parse_str("33333333-3333-4333-8333-333333333333").unwrap();
         let grant = DownloadGrant {
             download_id,
@@ -1318,7 +1318,7 @@ mod tests {
         for _ in 0..CHUNKS {
             digest.update(block);
         }
-        let hash = format!("{:x}", digest.finalize());
+        let hash = crate::hex_lower(digest.finalize());
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let origin = format!("http://{}", listener.local_addr().unwrap());
         let response_hash = hash.clone();
@@ -1381,7 +1381,7 @@ mod tests {
     async fn interrupted_transfer_renews_grant_and_restarts_after_unrecorded_prefix() {
         let archive = "PK\u{0003}\u{0004}resume this complete archive";
         let prefix = 9;
-        let hash = format!("{:x}", Sha256::digest(archive.as_bytes()));
+        let hash = crate::hex_lower(Sha256::digest(archive.as_bytes()));
         let release_id =
             ReleaseId(uuid::Uuid::parse_str("11111111-1111-4111-8111-111111111111").unwrap());
         let identity = super::super::trust::DownloadIdentity {
@@ -1480,7 +1480,7 @@ mod tests {
     async fn interrupted_transfer_resumes_a_server_recorded_prefix() {
         let archive = b"PK\x03\x04resume a recorded prefix";
         let prefix = 9;
-        let hash = format!("{:x}", Sha256::digest(archive));
+        let hash = crate::hex_lower(Sha256::digest(archive));
         let release_id =
             ReleaseId(uuid::Uuid::parse_str("11111111-1111-4111-8111-111111111111").unwrap());
         let identity = super::super::trust::DownloadIdentity {

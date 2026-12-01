@@ -89,15 +89,17 @@
       bind:this={newButton}
       class="primary-action"
       disabled={busy}
-      onclick={() => open('create')}>New collection</button
+      onclick={() => open('create')}
     >
+      New collection
+    </button>
   </div>
 </div>
 <p role="status">{notice}</p>
 {#if $manager.error && !dialog?.open}<p class="error" role="alert">
-    {$manager.error}<button onclick={() => manager.dismissError()}
-      >Dismiss</button
-    >
+    {$manager.error}<button onclick={() => manager.dismissError()}>
+      Dismiss
+    </button>
   </p>{/if}
 {#if $manager.loading}<p role="status">Loading collections…</p>
 {:else if !$manager.data}<p>Collection data is unavailable.</p>
@@ -142,8 +144,8 @@
               });
           }}
         >
-          {#if collection.id === active?.id}<span aria-hidden="true"
-              >✓
+          {#if collection.id === active?.id}<span aria-hidden="true">
+              ✓
             </span>Active{:else}Use collection{/if}
         </button>
         <div class="collection-actions">
@@ -151,18 +153,23 @@
             disabled={unavailable || $manager.pending.includes('sharing')}
             aria-label={`Export collection ${collection.name}`}
             onclick={() => sharing.exportCollection(collection.id)}
-            >Export</button
           >
+            Export
+          </button>
           <button
             disabled={busy}
             aria-label={`Rename collection ${collection.name}`}
-            onclick={() => open('rename', collection)}>Rename</button
+            onclick={() => open('rename', collection)}
           >
+            Rename
+          </button>
           <button
             disabled={busy}
             aria-label={`Delete collection ${collection.name}`}
-            onclick={() => open('delete', collection)}>Delete</button
+            onclick={() => open('delete', collection)}
           >
+            Delete
+          </button>
         </div>
         {#if imported}
           <p role="status">
@@ -187,8 +194,9 @@
               disabled={unavailable || $manager.pending.includes('sharing')}
               onclick={() =>
                 manager.sharing({ kind: 'retry', id: collection.id })}
-              >Retry import</button
             >
+              Retry import
+            </button>
           {/if}
         {/if}
       </li>
@@ -197,9 +205,9 @@
 {/if}
 {#if active}
   <div class="active-order">
-    <button class="text-button" onclick={onmods}
-      >Add or remove mods in My mods</button
-    >
+    <button class="text-button" onclick={onmods}>
+      Add or remove mods in My mods
+    </button>
     {#key active.id}<LoadOrder
         {manager}
         name={active.name}
@@ -252,15 +260,15 @@
       </p>{/if}
     <div class="dialog-actions">
       <button type="button" onclick={() => dialog.close()}>Cancel</button>
-      <button class="primary-action" type="submit" disabled={busy}
-        >{$manager.pending.includes('membership')
+      <button class="primary-action" type="submit" disabled={busy}>
+        {$manager.pending.includes('membership')
           ? 'Saving…'
           : mode === 'delete'
             ? 'Delete collection'
             : mode === 'create'
               ? 'Create collection'
-              : 'Save name'}</button
-      >
+              : 'Save name'}
+      </button>
     </div>
   </form>
 </dialog>

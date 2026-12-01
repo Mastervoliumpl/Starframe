@@ -19,15 +19,17 @@
     workload. These rows are not installed mods. Notes last only while this
     window is open.
   </p>
-  <label class="checkbox-label"
-    ><input type="checkbox" bind:checked={show} />Show fixture rows</label
-  >
+  <label class="checkbox-label">
+    <input type="checkbox" bind:checked={show} />Show fixture rows
+  </label>
   <div hidden={!show}>
     <label class="field-label" for="fixture-search">Search fixture rows</label>
     <div class="search-row">
       <input id="fixture-search" type="search" bind:value={search} /><button
-        onclick={() => (search = '')}>Clear search</button
+        onclick={() => (search = '')}
       >
+        Clear search
+      </button>
     </div>
     <p class="fixture-count">
       {filtered.length} rows · {selected.length} selected
@@ -40,16 +42,16 @@
       tabindex="0"
     >
       {#each filtered as row (row.id)}
-        <label class:selected={selected.includes(row.id)}
-          ><input type="checkbox" value={row.id} bind:group={selected} /><span
-            >{row.name}<small>Diagnostic fixture</small></span
-          ></label
-        >
+        <label class:selected={selected.includes(row.id)}>
+          <input type="checkbox" value={row.id} bind:group={selected} /><span>
+            {row.name}<small>Diagnostic fixture</small>
+          </span>
+        </label>
       {/each}
     </div>
-    <label class="field-label" for="fixture-notes"
-      >Check notes (not saved)</label
-    >
+    <label class="field-label" for="fixture-notes">
+      Check notes (not saved)
+    </label>
     <textarea id="fixture-notes" rows="3" bind:value={notes}></textarea>
   </div>
 </div>

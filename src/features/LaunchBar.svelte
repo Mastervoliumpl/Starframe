@@ -62,8 +62,8 @@
       fetchpriority="low"
     />
     <span class="launch-tint" aria-hidden="true"></span>
-    <span class="launch-label"
-      >{needsSetup ? 'Finish setup' : 'Launch Sanctuary Shattered Sun'}</span
-    >
+    <span class="launch-label">
+      {needsSetup ? 'Finish setup' : 'Launch Sanctuary Shattered Sun'}
+    </span>
   </button>
 </footer>
