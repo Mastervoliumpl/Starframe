@@ -48,7 +48,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         if: matrix.ecosystem == 'npm'
         with:
           node-version-file: .node-version
@@ -71,7 +71,7 @@ jobs:
       - name: Audit Cargo lockfile against current RustSec advisories
         if: matrix.ecosystem == 'cargo'
         run: '"$RUNNER_TEMP/cargo-audit/bin/cargo-audit" audit --file src-tauri/Cargo.lock'
-      - uses: actions/setup-dotnet@349aa191ae05aee6d53db4bcba37bd6980e812fe
+      - uses: actions/setup-dotnet@186fc9ae17654224dbe8cb2b96bb9b668e689aef
         if: matrix.ecosystem == 'nuget'
         with:
           global-json-file: runtime/global.json
